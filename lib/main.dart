@@ -12,11 +12,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Tic Tac Toe',
       debugShowCheckedModeBanner: false,
-      home: IntroPage(),
-      routes:{
-        '/game':(context)=> const GamePage(),
-      }
+      home: const IntroPage(),
+      routes: {
+        '/game': (context) => const GamePage(),
+      },
     );
   }
 }

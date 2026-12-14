@@ -3,14 +3,9 @@ import 'choose_side_screen.dart';
 import '../themes/colors.dart';
 import '../themes/fontstyle.dart';
 
-class GamePage extends StatefulWidget {
+class GamePage extends StatelessWidget {
   const GamePage({super.key});
 
-  @override
-  State<GamePage> createState() => _GamePageState();
-}
-
-class _GamePageState extends State<GamePage> {
   @override
   Widget build(BuildContext context) {
     var screenHeight = MediaQuery.of(context).size.height;
@@ -18,34 +13,31 @@ class _GamePageState extends State<GamePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("TIK TAC TOE", style: titlefont),
+        title: Text("TIC TAC TOE", style: titlefont),
         centerTitle: true,
         backgroundColor: primaryColor,
         automaticallyImplyLeading: false,
       ),
       body: SafeArea(
         child: Center(
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                        'assets/images/circle.png',
-                        width: screenWidth * 0.3,
-                      ),
-                      SizedBox(width: screenWidth * 0.1),
-                      Image.asset(
-                        'assets/images/cross.png',
-                        width: screenWidth * 0.3,
-                      ),
-                    ],
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      'assets/images/circle.png',
+                      width: screenWidth * 0.3,
+                    ),
+                    SizedBox(width: screenWidth * 0.1),
+                    Image.asset(
+                      'assets/images/cross.png',
+                      width: screenWidth * 0.3,
+                    ),
+                  ],
                 ),
                 SizedBox(height: screenHeight * 0.03),
                 Text("Choose your play mode:", style: normalTextStyle),
@@ -64,8 +56,9 @@ class _GamePageState extends State<GamePage> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) =>
-                              const ChooseSideScreen(isAI: true)),
+                        builder: (context) =>
+                            const ChooseSideScreen(isAI: true),
+                      ),
                     );
                   },
                   child: Text('With AI', style: normalTextStyle),
@@ -85,16 +78,19 @@ class _GamePageState extends State<GamePage> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) =>
-                              const ChooseSideScreen(isAI: false)),
+                        builder: (context) =>
+                            const ChooseSideScreen(isAI: false),
+                      ),
                     );
                   },
-                  child: Text('With Friend',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      )),
+                  child: const Text(
+                    'With Friend',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                 ),
               ],
             ),

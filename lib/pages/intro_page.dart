@@ -17,37 +17,39 @@ class IntroPage extends StatelessWidget {
           borderRadius: BorderRadius.zero,
         ),
         padding: const EdgeInsets.symmetric(horizontal: 20.0),
-        child: Center(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "TIK TAC TOE",
-                  style: titlefont,
-                  textAlign: TextAlign.center,
-                ),
-                SizedBox(height: screenHeight * 0.05),
-                Image.asset(
-                  "assets/images/tiktactoe.png",
-                  height: screenHeight * 0.4,
-                ),
-                SizedBox(height: screenHeight * 0.05),
-                ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushNamed(context, '/game');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: boxColor,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 40, vertical: 15),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "TIC TAC TOE",
+                    style: titlefont,
+                    textAlign: TextAlign.center,
                   ),
-                  child: Text("Start Game", style: titlefont),
-                ),
-              ],
+                  SizedBox(height: screenHeight * 0.05),
+                  Image.asset(
+                    "assets/images/tiktactoe.png",
+                    height: screenHeight * 0.4,
+                  ),
+                  SizedBox(height: screenHeight * 0.05),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/game');
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: boxColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 40, vertical: 15),
+                    ),
+                    child: Text("Start Game", style: titlefont),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

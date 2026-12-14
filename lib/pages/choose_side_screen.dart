@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tik_tak_toe/pages/game_Screen.dart';
+import 'package:tik_tak_toe/pages/game_screen.dart'; // fixed: was game_Screen.dart
 import 'package:tik_tak_toe/themes/colors.dart';
 import 'package:tik_tak_toe/themes/fontstyle.dart';
 
@@ -42,55 +42,57 @@ class _ChooseSideScreenState extends State<ChooseSideScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("TIK TAC TOE", style: titlefont),
+        title: Text("TIC TAC TOE", style: titlefont),
         centerTitle: true,
         backgroundColor: primaryColor,
         elevation: 10,
       ),
       backgroundColor: Colors.white,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text("Pick your side", style: normalTextStyle),
-            SizedBox(height: screenHeight * 0.04),
-            Row(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                sideOption('O', 'assets/images/circle.png'),
-                SizedBox(width: screenWidth * 0.04),
-                sideOption('X', 'assets/images/cross.png'),
+                Text("Pick your side", style: normalTextStyle),
+                SizedBox(height: screenHeight * 0.04),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    sideOption('O', 'assets/images/circle.png'),
+                    SizedBox(width: screenWidth * 0.04),
+                    sideOption('X', 'assets/images/cross.png'),
+                  ],
+                ),
+                SizedBox(height: screenHeight * 0.05),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 40, vertical: 15),
+                    elevation: 10,
+                    backgroundColor: boxColor,
+                    shadowColor: const Color.fromARGB(255, 6, 71, 103),
+                    minimumSize: Size(screenWidth * 0.6, screenHeight * 0.07),
+                    shape: const StadiumBorder(
+                      side: BorderSide(color: Colors.white, width: 2),
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => GameScreen(
+                          playerSide: selectedSide,
+                          isAI: widget.isAI,
+                        ),
+                      ),
+                    );
+                  },
+                  child: Text("Start Game", style: buttonTextStyle),
+                ),
               ],
             ),
-            SizedBox(height: screenHeight * 0.05),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
-                elevation: 10,
-                backgroundColor: boxColor,
-                shadowColor: const Color.fromARGB(255, 6, 71, 103),
-                minimumSize: Size(screenWidth * 0.6, screenHeight * 0.07),
-                shape: const StadiumBorder(
-                  side: BorderSide(color: Colors.white, width: 2),
-                ),
-              ),
-              onPressed: () {
-                if (selectedSide.isNotEmpty) {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => GameScreen(
-                        playerSide: selectedSide,
-                        isAI: widget.isAI,
-                      ),
-                    ),
-                  );
-                }
-              },
-              child: Text("Start Game", style: buttonTextStyle),
-            ),
-          ],
+          ),
         ),
       ),
     );
